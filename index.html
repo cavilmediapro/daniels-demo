@@ -48,7 +48,7 @@
   color-scheme:light;
 }
 /* Dark scope: photo-led sections, stats, footer and the header while it sits over the hero */
-.hero,.full,.reviews,.stats-sec,.dish,.ftr,.way.dinner,.proto,.story-vis .badge,.g figcaption,.nav-side .card,.hdr:not(.solid){
+.hero,.full,.reviews,.stats-sec,.sig.feat,.ftr,.way.dinner,.proto,.story-vis .badge,.g figcaption,.nav-side .card,.hdr:not(.solid){
   --bg:var(--dark); --bg-2:var(--dark-2); --bg-3:#33261F;
   --rice:#EDE6DC; --rice-dim:rgba(237,230,220,.78); --rice-faint:rgba(237,230,220,.5);
   --saffron:var(--oxblood-lift); --saffron-hi:#E9DFD3;
@@ -150,9 +150,14 @@ p{margin:0}
 
 /* ---------- Story ---------- */
 .story{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,6vw,110px);align-items:center}
-.story-vis{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:4/5;max-width:100%}
+.story-vis{position:relative;max-width:100%;padding-bottom:16%}
+/* Two photos overlapping: stock plating as the large frame, the real Chef Daniel inset over its corner */
+.story-vis .main{width:84%;aspect-ratio:4/5;border-radius:14px;overflow:hidden;position:relative;max-width:100%}
 .story-vis img{width:100%;height:100%;object-fit:cover}
-.story-vis .badge{position:absolute;right:18px;bottom:18px;background:rgba(23,17,14,.82);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:12px;line-height:1.45;max-width:230px}
+.story-vis .inset{position:absolute;right:0;bottom:0;width:48%;aspect-ratio:3/4;border-radius:12px;overflow:hidden;border:8px solid var(--stone);box-shadow:0 30px 60px -24px rgba(42,29,23,.55);max-width:100%}
+.story-vis .inset img{object-position:50% 30%}
+.story-vis .name{position:absolute;left:10px;bottom:10px;font:400 10px/1 var(--f-caps);letter-spacing:.2em;text-transform:uppercase;padding:8px 10px;border-radius:999px;background:rgba(23,17,14,.72);color:#EDE6DC;backdrop-filter:blur(6px)}
+.story-vis .badge{position:absolute;left:18px;top:18px;background:rgba(23,17,14,.82);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:12px;line-height:1.45;max-width:230px}
 .story-vis .badge b{display:block;font:400 11px/1.3 var(--f-caps);letter-spacing:.18em;text-transform:uppercase;color:var(--saffron);margin-bottom:4px}
 .story-copy p+p{margin-top:16px}
 .story-copy .body{color:var(--rice-dim);max-width:56ch;margin-top:22px}
@@ -221,16 +226,25 @@ p{margin:0}
 .full .h2{max-width:14ch}
 .full .row{display:flex;flex-wrap:wrap;gap:18px 40px;align-items:end;justify-content:space-between}
 
-/* ---------- Signatures bento ---------- */
+/* ---------- Signatures: quote-led cards (photo slot optional) ---------- */
 .bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px;margin-top:56px}
-.dish{position:relative;border-radius:14px;overflow:hidden;min-height:400px;display:flex;align-items:flex-end;isolation:isolate;transform-style:preserve-3d;transition:transform .5s var(--ease)}
-.dish img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1s var(--ease)}
-.dish:hover img{transform:scale(1.05)}
-.dish::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(23,17,14,.15) 30%,rgba(23,17,14,.9) 100%)}
-.dish .tag{position:absolute;left:18px;top:18px;font:400 10px/1 var(--f-caps);letter-spacing:.2em;text-transform:uppercase;padding:8px 11px;border-radius:999px;background:rgba(23,17,14,.6);backdrop-filter:blur(6px);border:1px solid var(--line-soft)}
-.dish .txt{padding:26px}
-.dish h3{font:300 clamp(24px,2.3vw,32px)/1.1 var(--f-display)}
-.dish p{font-size:14px;line-height:1.5;color:var(--rice-dim);margin-top:8px;max-width:44ch}
+.sig{position:relative;display:flex;flex-direction:column;gap:28px;justify-content:space-between;min-width:0;min-height:320px;--pad:clamp(24px,3vw,38px);padding:var(--pad);border-radius:14px;background:var(--stone-2);border:1px solid var(--line-soft);color:var(--rice);text-decoration:none;transition:transform .5s var(--ease),border-color .4s var(--ease)}
+.sig:hover{transform:translateY(-4px);border-color:var(--line)}
+.sig.feat{background:var(--dark)}
+.sig-tag{font:400 10px/1 var(--f-caps);letter-spacing:.22em;text-transform:uppercase;color:var(--saffron);display:flex;align-items:center;gap:10px}
+.sig-tag::after{content:"";flex:1;height:1px;background:var(--line)}
+.sig-ph{margin:calc(var(--pad) * -1) calc(var(--pad) * -1) 0;height:clamp(220px,24vw,380px);max-width:none;border-radius:14px 14px 0 0;overflow:hidden;background:var(--dark)}
+.sig-ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1s var(--ease)}
+.sig:hover .sig-ph img{transform:scale(1.04)}
+.sig blockquote{margin:0;position:relative;padding-top:34px}
+.sig blockquote::before{content:"\201C";position:absolute;left:-4px;top:-14px;font:300 76px/1 var(--f-display);color:var(--saffron);opacity:.85}
+.sig q{quotes:none;display:block;font:italic 300 clamp(21px,2vw,27px)/1.3 var(--f-display);text-wrap:balance;max-width:30ch}
+.sig.c7 q{font-size:clamp(24px,2.6vw,36px)}
+.sig cite{display:block;margin-top:14px;font:400 10.5px/1 var(--f-caps);letter-spacing:.18em;text-transform:uppercase;color:var(--rice-dim);font-style:normal}
+.sig-dish{border-top:1px solid var(--line);padding-top:18px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:baseline}
+.sig h3{font:400 clamp(20px,1.8vw,24px)/1.15 var(--f-display);margin:0}
+.sig-dish b{font:300 22px/1 var(--f-display);color:var(--saffron);font-variant-numeric:tabular-nums}
+.sig-dish p{grid-column:1/-1;font-size:14px;line-height:1.5;color:var(--rice-dim);margin:0}
 .c7{grid-column:span 7}.c5{grid-column:span 5}.c6{grid-column:span 6}.c4{grid-column:span 4}
 .bento-foot{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:40px}
 
@@ -315,7 +329,7 @@ p{margin:0}
   .nav{grid-template-columns:minmax(0,1fr)}.nav-side{display:none}
   .bento{grid-template-columns:minmax(0,1fr)}
   .c7,.c5,.c6,.c4{grid-column:auto}
-  .dish{min-height:340px}
+  .sig{min-height:0}
   .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
   .stat:nth-child(3){border-left:0}
   .stat:nth-child(n+3){border-top:1px solid var(--line)}
@@ -385,8 +399,9 @@ p{margin:0}
 <section class="sec" id="story">
   <div class="wrap story">
     <figure class="story-vis rv" style="margin:0">
-      <img src="img/room.jpg" alt="Daniel's dining room under glass pendant lights">
-      <figcaption class="badge"><b>Family-run</b>Daniel in the kitchen, Dana out front, and family at the host stand.</figcaption>
+      <div class="main"><!-- Stock: Jason Leung on Unsplash (Unsplash License), unsplash.com/photos/AnDsxz0jguo --><img src="img/story-plating.jpg" alt="A chef finishing a plated dish with a pinch of seasoning" loading="lazy">
+        <div class="badge"><b>Family-run</b>Daniel in the kitchen, Dana out front, and family at the host stand.</div></div>
+      <div class="inset"><img src="img/chef-daniel.jpg" alt="Chef Daniel Bass in his kitchen at Daniel's" loading="lazy"><span class="name">Chef Daniel Bass</span></div>
     </figure>
     <div class="story-copy">
       <span class="eyebrow rv">Who we are</span>
@@ -444,7 +459,7 @@ p{margin:0}
 
 <!-- FULL BLEED: Wine Wednesday -->
 <section class="full" id="winewed" aria-labelledby="wineH">
-  <img src="img/wine.jpg" alt="Bottles of wine on the bar at Daniel's" loading="lazy">
+  <!-- Stock: Thomas Thompson on Unsplash (Unsplash License), unsplash.com/photos/KRBNQEcousw --><img src="img/wine-wednesday.jpg" alt="Wine bottles with deep red capsules on a dark background" loading="lazy" style="object-position:70% 50%">
   <div class="wrap">
     <div class="row">
       <div><span class="eyebrow rv">Every Wednesday</span><h2 class="h2 rv" id="wineH">Half-price bottles. <em>Bring someone.</em></h2></div>
@@ -456,14 +471,15 @@ p{margin:0}
 <!-- SIGNATURES -->
 <section class="sec" id="signatures" aria-labelledby="sigH">
   <div class="wrap">
-    <div class="center"><span class="eyebrow rv">The signatures</span><h2 class="h2 rv" id="sigH">Dishes with <em>a following.</em></h2><p class="lede rv">The plates our guests name in their reviews, and order again.</p></div>
+    <div class="center"><span class="eyebrow rv">The signatures</span><h2 class="h2 rv" id="sigH">Dishes with <em>a following.</em></h2><p class="lede rv">Six dishes, in our guests’ own words. Straight from their reviews.</p></div>
     <div class="bento">
-      <a class="dish c7 rv" data-tilt href="#menus"><img src="img/duck.jpg" alt="Seared duck breast" loading="lazy"><span class="tag">The one they crave</span><div class="txt"><h3>Seared Duck Breast</h3><p>Port wine and cherry. "We moved 18 hours away and still crave it."</p></div></a>
-      <a class="dish c5 rv" data-tilt href="#menus"><img src="img/ribeye.jpg" alt="Certified Angus ribeye" loading="lazy"><span class="tag">Certified Angus</span><div class="txt"><h3>The Ribeye</h3><p>"Best ribeye in Wilson," say the regulars.</p></div></a>
-      <a class="dish c5 rv" data-tilt href="#menus"><img src="img/halibut.jpg" alt="Pan-seared halibut" loading="lazy"><span class="tag">From the coast</span><div class="txt"><h3>Pan-Seared Halibut</h3><p>Over risotto with grilled asparagus and crispy leeks.</p></div></a>
-      <a class="dish c7 rv" data-tilt href="#menus"><img src="img/short-rib.jpg" alt="Braised short rib" loading="lazy"><span class="tag">Chef's feature</span><div class="txt"><h3>Braised Short Rib</h3><p>Slow-braised, rich and glossy, on a bright purée.</p></div></a>
-      <a class="dish c6 rv" data-tilt href="#menus"><img src="img/sea-bass.jpg" alt="Seared sea bass" loading="lazy"><span class="tag">Dinner</span><div class="txt"><h3>Seared Sea Bass</h3><p>Citrus, parmesan crisp and asparagus.</p></div></a>
-      <a class="dish c6 rv" data-tilt href="#menus"><img src="img/reuben.jpg" alt="Reuben with fries" loading="lazy"><span class="tag">Lunch</span><div class="txt"><h3>The Reuben</h3><p>Piled high, grilled rye, fries on the side.</p></div></a>
+      <!-- Dish photos: guest photos from Google reviews, used with permission. Originals in assets/guest-photos/. -->
+      <a class="sig c7 rv" href="#menus"><figure class="sig-ph"><img src="img/sig-pecan-chicken-shoot.jpg" alt="Pecan encrusted chicken over garlic mash with asparagus and honey bourbon glaze" loading="lazy" style="object-position:50% 50%"></figure><span class="sig-tag">Most photographed</span><blockquote><q>The pecan encrusted chicken is to die for!</q><cite>TableAgent review</cite></blockquote><div class="sig-dish"><h3>Pecan Encrusted Chicken</h3><b>28</b><p>Honey bourbon glaze, garlic mash, green beans</p></div></a>
+      <a class="sig c5 rv" href="#menus"><figure class="sig-ph"><img src="img/sig-shrimp-grits-shoot.jpg" alt="Cajun shrimp and grits with a crisp grit cake, andouille and tasso gravy" loading="lazy" style="object-position:50% 50%"></figure><span class="sig-tag">Lowcountry, Daniel’s way</span><blockquote><q>Daniel gives a new spin on the shrimp and grits.</q><cite>Google review</cite></blockquote><div class="sig-dish"><h3>Cajun Shrimp &amp; Grits</h3><b>29</b><p>Cheesy grit cake, tasso gravy, andouille</p></div></a>
+      <a class="sig c5 rv" href="#menus"><span class="sig-tag">Certified Angus</span><blockquote><q>We drive from Washington NC to enjoy the best filet you will ever find.</q><cite>TableAgent review</cite></blockquote><div class="sig-dish"><h3>Filet Mignon</h3><b>48</b><p>8 oz, asparagus, sherry mushroom demi-glace</p></div></a>
+      <a class="sig c7 feat rv" href="#menus"><span class="sig-tag">Most talked about</span><blockquote><q>The taste of the crab cakes was wonderful.</q><cite>Google review</cite></blockquote><div class="sig-dish"><h3>Crab Cakes</h3><b>22</b><p>Cole slaw, remoulade, red pepper coulis. Also as an entrée, 34</p></div></a>
+      <a class="sig c6 rv" href="#menus"><figure class="sig-ph"><img src="img/sig-ribeye.jpg" alt="Grilled ribeye with green beans and roasted new potatoes" loading="lazy" style="object-position:50% 35%"></figure><span class="sig-tag">Certified Angus</span><blockquote><q>Best ribeye in Wilson.</q><cite>Google review</cite></blockquote><div class="sig-dish"><h3>Grilled Ribeye Steak</h3><b>44</b><p>12 oz, new potatoes, green beans</p></div></a>
+      <a class="sig c6 rv" href="#menus"><figure class="sig-ph"><img src="img/sig-pork-chop.jpg" alt="Pork chop topped with brandied apples, with garlic mash and braised red cabbage" loading="lazy" style="object-position:50% 45%"></figure><span class="sig-tag">From the regulars</span><blockquote><q>My fiancé had the pork chop, it was sooooo juicy.</q><cite>Google review</cite></blockquote><div class="sig-dish"><h3>Pork Chop</h3><b>34</b><p>Brandied apples, garlic mash, braised red cabbage</p></div></a>
     </div>
     <div class="bento-foot"><a class="btn btn-gold" href="#menus">Explore the full menu <span class="arrow">→</span></a><a class="btn btn-line" href="#menus">Lunch menu</a></div>
   </div>
@@ -495,9 +511,9 @@ p{margin:0}
       <a class="btn btn-gold rv" href="https://tableagent.com/raleigh/daniels-casual-fine-dining/" target="_blank" rel="noopener">Book your table <span class="arrow">→</span></a>
     </div>
     <div class="gallery">
-      <figure class="g tall rv"><img src="img/room.jpg" alt="Dining room" loading="lazy"><figcaption>The dining room</figcaption></figure>
-      <figure class="g sq rv"><img src="img/patio-cocktail.jpg" alt="Cocktail on the patio" loading="lazy"><figcaption>The patio</figcaption></figure>
-      <figure class="g sq rv"><img src="img/gratitude.jpg" alt="Table set with orange gerberas" loading="lazy"><figcaption>Set for you</figcaption></figure>
+      <figure class="g tall rv"><!-- Stock: Max Griss on Unsplash, unsplash.com/photos/KfuBPFru1CQ --><img src="img/room-bottle.jpg" alt="A table for two with an open bottle of wine and a candle" loading="lazy"><figcaption>A table for two</figcaption></figure>
+      <figure class="g sq rv"><!-- Stock: Hayley Kim Studios on Unsplash, unsplash.com/photos/B-AfYMCrf-o --><img src="img/room-setting.jpg" alt="A place setting with folded napkin and wine glasses" loading="lazy"><figcaption>Set for you</figcaption></figure>
+      <figure class="g sq rv"><!-- Stock: Yosuke Ota on Unsplash, unsplash.com/photos/5Hmmadtt-tc --><img src="img/room-candle.jpg" alt="A candle lit on a wooden table" loading="lazy"><figcaption>Candlelight</figcaption></figure>
     </div>
   </div>
 </section>
@@ -522,7 +538,7 @@ p{margin:0}
 <section class="sec" id="private" aria-labelledby="privH">
   <div class="wrap">
     <div class="private rv">
-      <div class="ph"><img src="img/wreaths.jpg" alt="Daniel's dressed for the holidays" loading="lazy"></div>
+      <div class="ph"><!-- Stock: M F on Unsplash, unsplash.com/photos/fb0_wj2MZk4 --><img src="img/private-table.jpg" alt="A long candlelit table set for a private party" loading="lazy"></div>
       <div class="copy">
         <span class="eyebrow">Private dining &amp; celebrations</span>
         <h2 class="h2" id="privH">Your people, <em>our room.</em></h2>
