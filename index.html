@@ -174,13 +174,14 @@ p{margin:0}
 .plates-head,.mp-cap,.plates-foot{position:relative;z-index:1}
 .mp-slider.is-dragging{cursor:grabbing}
 .mp-row{display:flex;align-items:center;gap:clamp(28px,7vw,100px);width:max-content;padding-block:clamp(20px,3vw,44px);will-change:transform;user-select:none;-webkit-user-select:none}
-/* Each plate's box carries transparent room for its own shadow (negative margins cancel it in the layout). Safari clips a moving plate at its box, and a CSS filter shadow outside that box gets cut off */
-.mp-item{--sx:60px;--sy:96px;flex:0 0 auto;box-sizing:content-box;width:clamp(280px,46vw,660px);aspect-ratio:1/1;position:relative;padding:var(--sy) var(--sx);margin:calc(var(--sy) * -1) calc(var(--sx) * -1)}
-.mp-item::after{content:"";position:absolute;left:calc(var(--sx) + (100% - 2 * var(--sx)) * .12);right:calc(var(--sx) + (100% - 2 * var(--sx)) * .12);bottom:calc(var(--sy) + (100% - 2 * var(--sy)) * .02);height:calc((100% - 2 * var(--sy)) * .16);z-index:-1;background:radial-gradient(50% 100% at 50% 30%,rgba(42,29,23,.18),transparent 72%);filter:blur(10px);transition:background .7s var(--ease)}
-.mp-item.is-center::after{background:radial-gradient(50% 100% at 50% 30%,rgba(42,29,23,.32),transparent 72%)}
+/* Each plate image has its shadow baked in, with clear room for it to fade out (the plate is the middle 9/13 of the file).
+   No CSS filter or blurred shadow moves, so Safari has nothing to cut off while the plates tilt. Negative margins keep the plate size and spacing the same. */
+.mp-item{--w:clamp(280px,46vw,660px);flex:0 0 auto;width:calc(var(--w) * 13 / 9);aspect-ratio:1/1;position:relative;margin:calc(var(--w) * -2 / 9)}
+.mp-item::after{content:"";position:absolute;left:23.7%;right:23.7%;bottom:16.8%;height:11.1%;z-index:-1;background:radial-gradient(50% 100% at 50% 30%,rgba(42,29,23,.14),transparent 72%);transition:background .7s var(--ease)}
+.mp-item.is-center::after{background:radial-gradient(50% 100% at 50% 30%,rgba(42,29,23,.26),transparent 72%)}
 .mp-item img{width:100%;height:100%;pointer-events:none}
-/* Cut-out top-down plate: sits straight on the page */
-.mp-item.top img{object-fit:contain;filter:drop-shadow(rgba(42,29,23,.38) 0 26px 40px)}
+/* Cut-out top-down plate with its baked shadow: sits straight on the page */
+.mp-item.top img{object-fit:contain}
 /* Placeholder: angled photos cropped round until their top-down versions arrive */
 .mp-item:not(.top) img{object-fit:cover;border-radius:50%;transform:scale(.92);box-shadow:0 26px 46px rgba(0,0,0,.6),0 0 0 10px #EEE9E1}
 /* Captions are stacked in one cell: the old name is fully gone before the new one fades in, so they never overlap */
@@ -426,12 +427,12 @@ p{margin:0}
   </div>
   <div class="mp-slider" id="mpSlider" aria-roledescription="carousel" aria-label="Signature plates. Drag or swipe to browse.">
     <div class="mp-row" id="mpRow">
-      <div class="mp-item top" data-name="Braised Short Rib" data-note="Chef's feature"><img src="img/short-rib-top.webp" alt="Braised short rib with squash purée, whipped potatoes and grilled asparagus, seen from above" draggable="false"></div>
-      <div class="mp-item top" data-name="Pan-Seared Halibut" data-note="Risotto &amp; crispy leeks"><img src="img/halibut-top.webp" alt="Pan-seared halibut on risotto with grilled asparagus and crispy leeks, seen from above" draggable="false"></div>
-      <div class="mp-item top" data-name="Seared Duck Breast" data-note="Port wine &amp; cherry"><img src="img/duck-top.webp" alt="Seared duck with port wine and cherry glaze, fingerling potatoes and spinach, seen from above" draggable="false"></div>
-      <div class="mp-item top" data-name="Seared Sea Bass" data-note="Citrus &amp; risotto"><img src="img/sea-bass-top.webp" alt="Seared sea bass with orange, parmesan crisp, risotto and asparagus, seen from above" draggable="false"></div>
-      <div class="mp-item top" data-name="Braised Pork Shank" data-note="Chef's feature"><img src="img/pork-shank-top.webp" alt="Braised pork shank on mashed potatoes with asparagus and squash, seen from above" draggable="false"></div>
-      <div class="mp-item top" data-name="Wild Mushroom Toast" data-note="Small plates"><img src="img/mushroom-toast-top.webp" alt="Wild mushroom toast with whipped cheese, seen from above" draggable="false"></div>
+      <div class="mp-item top" data-name="Braised Short Rib" data-note="Chef's feature"><img src="img/short-rib-plate.webp" alt="Braised short rib with squash purée, whipped potatoes and grilled asparagus, seen from above" draggable="false"></div>
+      <div class="mp-item top" data-name="Pan-Seared Halibut" data-note="Risotto &amp; crispy leeks"><img src="img/halibut-plate.webp" alt="Pan-seared halibut on risotto with grilled asparagus and crispy leeks, seen from above" draggable="false"></div>
+      <div class="mp-item top" data-name="Seared Duck Breast" data-note="Port wine &amp; cherry"><img src="img/duck-plate.webp" alt="Seared duck with port wine and cherry glaze, fingerling potatoes and spinach, seen from above" draggable="false"></div>
+      <div class="mp-item top" data-name="Seared Sea Bass" data-note="Citrus &amp; risotto"><img src="img/sea-bass-plate.webp" alt="Seared sea bass with orange, parmesan crisp, risotto and asparagus, seen from above" draggable="false"></div>
+      <div class="mp-item top" data-name="Braised Pork Shank" data-note="Chef's feature"><img src="img/pork-shank-plate.webp" alt="Braised pork shank on mashed potatoes with asparagus and squash, seen from above" draggable="false"></div>
+      <div class="mp-item top" data-name="Wild Mushroom Toast" data-note="Small plates"><img src="img/mushroom-toast-plate.webp" alt="Wild mushroom toast with whipped cheese, seen from above" draggable="false"></div>
     </div>
   </div>
   <div class="mp-cap" id="mpCap" aria-live="polite"></div>
