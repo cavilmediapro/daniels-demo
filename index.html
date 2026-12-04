@@ -169,9 +169,9 @@ p{margin:0}
 .plates-head{text-align:center}
 @keyframes slide{to{transform:translateX(-50%)}}
 /* Stepped, centred plate slider — sizes and timing measured from Qissa's "Masterpieces" */
-/* Clip sideways only, so the plates' shadows can spread above and below without a hard edge (old browsers fall back to hidden with extra padding) */
-.mp-slider{position:relative;overflow:hidden;overflow-x:clip;overflow-y:visible;margin-top:clamp(38px,5vw,72px);cursor:grab;touch-action:pan-y}
-@supports not (overflow:clip){.mp-slider{padding-block:80px;margin-block:calc(clamp(38px,5vw,72px) - 80px) -80px}}
+/* The slider box reaches 120px above and below the plates, so their shadows and tilted corners stay inside its clip, even while they move (iOS Safari clips moving layers on both axes) */
+.mp-slider{position:relative;overflow:hidden;padding-block:120px;margin-block:calc(clamp(38px,5vw,72px) - 120px) -120px;cursor:grab;touch-action:pan-y}
+.plates-head,.mp-cap,.plates-foot{position:relative;z-index:1}
 .mp-slider.is-dragging{cursor:grabbing}
 .mp-row{display:flex;align-items:center;gap:clamp(28px,7vw,100px);width:max-content;padding-block:clamp(20px,3vw,44px);will-change:transform;user-select:none;-webkit-user-select:none}
 .mp-item{flex:0 0 auto;width:clamp(280px,46vw,660px);aspect-ratio:1/1;position:relative}
@@ -182,9 +182,11 @@ p{margin:0}
 .mp-item.top img{object-fit:contain;filter:drop-shadow(rgba(42,29,23,.38) 0 26px 40px)}
 /* Placeholder: angled photos cropped round until their top-down versions arrive */
 .mp-item:not(.top) img{object-fit:cover;border-radius:50%;transform:scale(.92);box-shadow:0 26px 46px rgba(0,0,0,.6),0 0 0 10px #EEE9E1}
-.mp-cap{text-align:center;margin-top:6px;font:300 26px/1.2 var(--f-display);transition:opacity .35s}
+/* Captions are stacked in one cell: the old name is fully gone before the new one fades in, so they never overlap */
+.mp-cap{display:grid;text-align:center;margin:6px 0 0}
+.mp-cap-i{grid-area:1/1;margin:0;font:300 26px/1.2 var(--f-display);opacity:0;transform:translateY(6px);transition:opacity .18s,transform .18s}
+.mp-cap-i.on{opacity:1;transform:none;transition:opacity .4s .24s,transform .4s .24s var(--ease)}
 .mp-cap small{display:block;font:400 11px/1.4 var(--f-caps);letter-spacing:.2em;text-transform:uppercase;color:var(--saffron);margin-top:8px}
-.mp-cap.swap{opacity:0}
 .plates-foot{display:flex;justify-content:center;margin-top:40px}
 
 /* ---------- Marquee ---------- */
@@ -431,7 +433,7 @@ p{margin:0}
       <div class="mp-item top" data-name="Wild Mushroom Toast" data-note="Small plates"><img src="img/mushroom-toast-top.webp" alt="Wild mushroom toast with whipped cheese, seen from above" draggable="false"></div>
     </div>
   </div>
-  <p class="mp-cap" id="mpCap" aria-live="polite"><span id="mpName">Braised Short Rib</span><small id="mpNote">Chef's feature</small></p>
+  <div class="mp-cap" id="mpCap" aria-live="polite"></div>
   <div class="plates-foot"><a class="btn btn-line" href="#signatures">See the signatures <span class="arrow">→</span></a></div>
 </section>
 
@@ -626,19 +628,22 @@ p{margin:0}
   // Plate slider: stepped and centred, the same behaviour as Qissa's
   (function(){
     var slider = document.getElementById('mpSlider'), row = document.getElementById('mpRow');
-    var cap = document.getElementById('mpCap'), capName = document.getElementById('mpName'), capNote = document.getElementById('mpNote');
+    var cap = document.getElementById('mpCap');
     var originals = Array.prototype.slice.call(row.children), n = originals.length;
+    var caps = originals.map(function(el){
+      var p = document.createElement('p'), b = document.createElement('span'), sm = document.createElement('small');
+      p.className = 'mp-cap-i'; b.textContent = el.dataset.name; sm.textContent = el.dataset.note;
+      p.appendChild(b); p.appendChild(sm); cap.appendChild(p); return p;
+    });
     // Three identical sets: always step forward, then silently rewind to the middle set
     for (var s = 0; s < 2; s++) originals.forEach(function(el){
       var k = el.cloneNode(true); k.setAttribute('aria-hidden','true'); k.querySelector('img').alt = ''; row.appendChild(k);
     });
-    var slides = Array.prototype.slice.call(row.children), idx = n, ease = 'cubic-bezier(.22,1,.36,1)', capT;
+    var slides = Array.prototype.slice.call(row.children), idx = n, ease = 'cubic-bezier(.22,1,.36,1)';
     function centerX(i){ var el = slides[i]; return Math.round(slider.clientWidth/2 - (el.offsetLeft + el.offsetWidth/2)); }
     function caption(){
-      var el = slides[idx]; clearTimeout(capT);
-      if (capName.textContent === el.dataset.name){ cap.classList.remove('swap'); return; }
-      cap.classList.add('swap');
-      capT = setTimeout(function(){ capName.textContent = el.dataset.name; capNote.textContent = el.dataset.note; cap.classList.remove('swap'); }, 300);
+      var k = ((idx % n) + n) % n;
+      caps.forEach(function(c, i){ c.classList.toggle('on', i === k); c.setAttribute('aria-hidden', i === k ? 'false' : 'true'); });
     }
     function paint(animate){
       var t = animate ? 'transform .7s ' + ease : 'none';
