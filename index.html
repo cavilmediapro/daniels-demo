@@ -133,8 +133,12 @@ p{margin:0}
 /* ---------- Hero ---------- */
 .hero{position:relative;height:clamp(640px,96svh,940px);display:grid;place-items:center;text-align:center;overflow:hidden;z-index:2}
 .hero-bg{position:absolute;inset:0}
-.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:50% 60%;transform:scale(1.08);animation:heroZoom 2.8s var(--ease) forwards}
+/* Two layers cut from one photo: the sky drifts slowly behind the building, which stays still. Both share the same crop so they line up exactly */
+.hero-media{position:absolute;inset:0;transform:scale(1.08);animation:heroZoom 2.8s var(--ease) forwards}
+.hero-media img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 60%}
+.hero-sky{transform:scale(1.2) translate3d(-4%,0,0);animation:skyDrift 38s ease-in-out infinite alternate;will-change:transform}
 @keyframes heroZoom{to{transform:scale(1)}}
+@keyframes skyDrift{to{transform:scale(1.2) translate3d(4%,-1.5%,0)}}
 .hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(23,17,14,.62) 0%,rgba(23,17,14,.42) 40%,rgba(23,17,14,.78) 78%,rgba(23,17,14,.92) 100%),radial-gradient(70% 60% at 50% 45%,rgba(23,17,14,0),rgba(23,17,14,.45))}
 .hero-in{position:relative;z-index:2;display:grid;justify-items:center;gap:22px;padding:120px var(--gutter-r) 80px var(--gutter);max-width:980px}
 .h1{font:300 clamp(44px,7.4vw,112px)/.98 var(--f-display);letter-spacing:-.03em}
@@ -351,7 +355,7 @@ p{margin:0}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   html{scroll-behavior:auto}
-  .hero-bg img{transform:none}
+  .hero-media,.hero-sky{transform:none}
 }
 </style>
 </head>
@@ -386,7 +390,7 @@ p{margin:0}
 <main id="top">
 <!-- HERO -->
 <section class="hero" aria-label="Welcome">
-  <div class="hero-bg"><img src="img/exterior.jpg" alt="Daniel's on Ward Boulevard at sunset"></div>
+  <div class="hero-bg"><div class="hero-media"><img class="hero-sky" src="img/hero-sky.jpg" alt=""><img class="hero-bldg" src="img/hero-building.webp" alt="Daniel's on Ward Boulevard at sunset"></div></div>
   <div class="hero-in">
     <span class="eyebrow">Readers' Choice 2025 · Best Overall Restaurant</span>
     <h1 class="h1">Southern classics, <em>French technique.</em></h1>
@@ -478,12 +482,12 @@ p{margin:0}
     <div class="center"><span class="eyebrow rv">The signatures</span><h2 class="h2 rv" id="sigH">Dishes with <em>a following.</em></h2><p class="lede rv">Six dishes, in our guests’ own words. Straight from their reviews.</p></div>
     <div class="bento">
       <!-- Dish photos: guest photos from Google reviews, used with permission. Originals in assets/guest-photos/. -->
-      <a class="sig c7 rv" href="#menus"><figure class="sig-ph"><img src="img/sig-pecan-chicken-shoot.jpg" alt="Pecan encrusted chicken over garlic mash with asparagus and honey bourbon glaze" loading="lazy" style="object-position:50% 50%"></figure><span class="sig-tag">Most photographed</span><blockquote><q>The pecan encrusted chicken is to die for!</q><cite>TableAgent review</cite></blockquote><div class="sig-dish"><h3>Pecan Encrusted Chicken</h3><b>28</b><p>Honey bourbon glaze, garlic mash, green beans</p></div></a>
-      <a class="sig c5 rv" href="#menus"><figure class="sig-ph"><img src="img/sig-shrimp-grits-shoot.jpg" alt="Cajun shrimp and grits with a crisp grit cake, andouille and tasso gravy" loading="lazy" style="object-position:50% 50%"></figure><span class="sig-tag">Lowcountry, Daniel’s way</span><blockquote><q>Daniel gives a new spin on the shrimp and grits.</q><cite>Google review</cite></blockquote><div class="sig-dish"><h3>Cajun Shrimp &amp; Grits</h3><b>29</b><p>Cheesy grit cake, tasso gravy, andouille</p></div></a>
+      <a class="sig c7 rv" href="#menus"><figure class="sig-ph"><img src="img/sig-pecan-chicken-clean.jpg" alt="Pecan encrusted chicken over garlic mash with asparagus and honey bourbon glaze" loading="lazy" style="object-position:50% 30%"></figure><span class="sig-tag">Most photographed</span><blockquote><q>The pecan encrusted chicken is to die for!</q><cite>TableAgent review</cite></blockquote><div class="sig-dish"><h3>Pecan Encrusted Chicken</h3><b>28</b><p>Honey bourbon glaze, garlic mash, green beans</p></div></a>
+      <a class="sig c5 rv" href="#menus"><figure class="sig-ph"><img src="img/sig-shrimp-grits-clean.jpg" alt="Cajun shrimp and grits with a crisp grit cake, andouille and tasso gravy" loading="lazy" style="object-position:50% 50%"></figure><span class="sig-tag">Lowcountry, Daniel’s way</span><blockquote><q>Daniel gives a new spin on the shrimp and grits.</q><cite>Google review</cite></blockquote><div class="sig-dish"><h3>Cajun Shrimp &amp; Grits</h3><b>29</b><p>Cheesy grit cake, tasso gravy, andouille</p></div></a>
       <a class="sig c5 rv" href="#menus"><span class="sig-tag">Certified Angus</span><blockquote><q>We drive from Washington NC to enjoy the best filet you will ever find.</q><cite>TableAgent review</cite></blockquote><div class="sig-dish"><h3>Filet Mignon</h3><b>48</b><p>8 oz, asparagus, sherry mushroom demi-glace</p></div></a>
       <a class="sig c7 feat rv" href="#menus"><span class="sig-tag">Most talked about</span><blockquote><q>The taste of the crab cakes was wonderful.</q><cite>Google review</cite></blockquote><div class="sig-dish"><h3>Crab Cakes</h3><b>22</b><p>Cole slaw, remoulade, red pepper coulis. Also as an entrée, 34</p></div></a>
-      <a class="sig c6 rv" href="#menus"><figure class="sig-ph"><img src="img/sig-ribeye.jpg" alt="Grilled ribeye with green beans and roasted new potatoes" loading="lazy" style="object-position:50% 35%"></figure><span class="sig-tag">Certified Angus</span><blockquote><q>Best ribeye in Wilson.</q><cite>Google review</cite></blockquote><div class="sig-dish"><h3>Grilled Ribeye Steak</h3><b>44</b><p>12 oz, new potatoes, green beans</p></div></a>
-      <a class="sig c6 rv" href="#menus"><figure class="sig-ph"><img src="img/sig-pork-chop.jpg" alt="Pork chop topped with brandied apples, with garlic mash and braised red cabbage" loading="lazy" style="object-position:50% 45%"></figure><span class="sig-tag">From the regulars</span><blockquote><q>My fiancé had the pork chop, it was sooooo juicy.</q><cite>Google review</cite></blockquote><div class="sig-dish"><h3>Pork Chop</h3><b>34</b><p>Brandied apples, garlic mash, braised red cabbage</p></div></a>
+      <a class="sig c6 rv" href="#menus"><figure class="sig-ph"><img src="img/sig-ribeye-clean.jpg" alt="Grilled ribeye with green beans and roasted new potatoes" loading="lazy" style="object-position:50% 55%"></figure><span class="sig-tag">Certified Angus</span><blockquote><q>Best ribeye in Wilson.</q><cite>Google review</cite></blockquote><div class="sig-dish"><h3>Grilled Ribeye Steak</h3><b>44</b><p>12 oz, new potatoes, green beans</p></div></a>
+      <a class="sig c6 rv" href="#menus"><figure class="sig-ph"><img src="img/sig-pork-chop-clean.jpg" alt="Pork chop topped with brandied apples, with garlic mash and braised red cabbage" loading="lazy" style="object-position:50% 45%"></figure><span class="sig-tag">From the regulars</span><blockquote><q>My fiancé had the pork chop, it was sooooo juicy.</q><cite>Google review</cite></blockquote><div class="sig-dish"><h3>Pork Chop</h3><b>34</b><p>Brandied apples, garlic mash, braised red cabbage</p></div></a>
     </div>
     <div class="bento-foot"><a class="btn btn-gold" href="#menus">Explore the full menu <span class="arrow">→</span></a><a class="btn btn-line" href="#menus">Lunch menu</a></div>
   </div>
